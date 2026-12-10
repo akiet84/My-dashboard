@@ -1,0 +1,30 @@
+<div style="padding: 20px; max-width: 600px; margin: auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Quản lý công việc (Dashboard)</h2>
+    <button (click)="logout()">Đăng xuất</button>
+  </div>
+
+  <!-- Hiển thị thống kê dùng computed signal từ TaskService -->
+  <p>Số công việc chưa hoàn thành: <strong>{{ tasksServices.pendingCount() }}</strong></p>
+
+  <!-- Ô nhập thêm task mới -->
+  <div style="margin-bottom: 20px;">
+    <input [(ngModel)]="newTaskTitle" placeholder="Nhập tên công việc mới..." style="padding: 8px; width: 70%;" />
+    <button (click)="addNewTask()" style="padding: 8px 15px; margin-left: 10px;">Thêm</button>
+  </div>
+
+  <!-- Danh sách task dùng cú pháp @for và @if hiện đại -->
+  <ul>
+    @for (task of tasksServices.tasks(); track task.id) {
+    <li style="margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+      <span (click)="tasksServices.toggleTask(task.id)"
+        [style.text-decoration]="task.completed ? 'line-through' : 'none'" style="cursor: pointer;">
+        {{ task.title }}
+      </span>
+      <button (click)="tasksServices.deleteTask(task.id)" style="color: red;">Xóa</button>
+    </li>
+    } @empty {
+    <li>Chưa có công việc nào.</li>
+    }
+  </ul>
+</div>
